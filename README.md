@@ -1,4 +1,4 @@
-# Labb 2: Container Security - Team nissastigen
+# Labb 2: Container Security
 
 ## 1. Reflektion (G-krav)
 *(Skriv ca 5-10 meningar totalt som svarar på dessa tre frågor i dina egna ord)*
