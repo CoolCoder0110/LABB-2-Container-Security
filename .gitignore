@@ -1,0 +1,11 @@
+# Cosign privat nyckel (Kritisk säkerhetsrisk att ladda upp!)
+cosign.key
+
+# Python skräpfiler
+__pycache__/
+*.py[cod]
+
+# Editor och OS-filer
+.vscode/
+.DS_Store
+gcp-sa-key.json
