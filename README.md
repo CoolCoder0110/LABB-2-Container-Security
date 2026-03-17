@@ -19,3 +19,19 @@ Vår säkerhetsstrategi bygger på flera lager för att minimera riskerna:
 * **Build-time (Trivy & Hardening):** Vi bygger små images och skannar dem tidigt med Trivy för att fixa CVE:er innan koden ens når ett registry.
 * **Supply Chain (SBOM & Cosign):** Vi genererar en SBOM för full spårbarhet av våra beroenden. Därefter signerar vi vår image (`nissastigen-app:v1`) med Cosign för att garantera att ingen har manipulerat den.
 * **Runtime (Gatekeeper):** Vårt sista försvarslager är OPA Gatekeeper i Kubernetes, som aktivt blockerar alla försök att deploya pods som inte följer våra säkerhetskrav.
+
+## 4. Skärmdumpar
+
+### Trivy Scanning Results
+**Före härdning (Vulnerable image):**
+![Trivy Before](https://github.com/user-attachments/assets/60e4965a-25e7-41d1-bc78-06ba65bbef63)
+
+**Efter härdning (Hardened image):**
+![Trivy After](https://github.com/user-attachments/assets/8dc3c05e-6ba6-40df-820c-46cbb57dae22)
+
+### Gatekeeper Test Results
+**Nekad pod (Bad Pod):**
+![Gatekeeper Deny](https://github.com/user-attachments/assets/6faf797d-24b1-46db-90e8-18213337f586)
+
+**Godkänd pod (Hardened Pod):**
+![Gatekeeper Pass](https://github.com/user-attachments/assets/2202f2b5-3dca-4a5c-bdb5-edb4e7dd494a)
