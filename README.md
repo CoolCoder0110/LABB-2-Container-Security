@@ -7,7 +7,7 @@
 * **Hur förändrar policy-enforcement (Gatekeeper) hur man jobbar med Kubernetes?** Det fungerar som en automatisk dörrvakt som stoppar osäkra pods från att ens starta, vilket tvingar utvecklare att följa säkerhetskraven.
 
 ## 2. OPA Gatekeeper Policies (VG-krav)
-Vi har deployat följande fem Gatekeeper-policies i vårt namespace (`nissastigen`) för att säkerställa "best practices":
+Jag har deployat följande fem Gatekeeper-policies i vårt team namespace (`nissastigen`) för att säkerställa "best practices":
 1. **Require Labels:** Tvingar alla pods att ha specifika metadata-labels (t.ex. "app" eller "team"). Detta hjälper oss att hålla ordning i klustret.
 2. **Block :latest Tag:** Förbjuder containrar att använda den rörliga `:latest`-taggen. Detta tvingar fram "pinned tags" så att vi alltid vet exakt vilken version av koden som körs.
 3. **Require Resource Limits:** Kräver att alla containrar har definierade gränser för CPU och minne, vilket förhindrar att en enskild pod överbelastar hela noden.
@@ -15,10 +15,10 @@ Vi har deployat följande fem Gatekeeper-policies i vårt namespace (`nissastige
 5. **Require Non-Root:** Kräver att containern körs som en specifik non-root användare, vilket minimerar skadan drastiskt om en angripare skulle ta sig in i containern.
 
 ## 3. Säkerhetsstrategi - "Defense in Depth" (VG-krav)
-Vår säkerhetsstrategi bygger på flera lager för att minimera riskerna:
-* **Build-time (Trivy & Hardening):** Vi bygger små images och skannar dem tidigt med Trivy för att fixa CVE:er innan koden ens når ett registry.
-* **Supply Chain (SBOM & Cosign):** Vi genererar en SBOM för full spårbarhet av våra beroenden. Därefter signerar vi vår image (`nissastigen-app:v1`) med Cosign för att garantera att ingen har manipulerat den.
-* **Runtime (Gatekeeper):** Vårt sista försvarslager är OPA Gatekeeper i Kubernetes, som aktivt blockerar alla försök att deploya pods som inte följer våra säkerhetskrav.
+Säkerhetsstrategin bygger på flera lager för att minimera riskerna:
+* **Build-time (Trivy & Hardening):** Bygger små images och skannar dem tidigt med Trivy för att fixa CVE:er innan koden ens når ett registry.
+* **Supply Chain (SBOM & Cosign):** Genererade en SBOM för full spårbarhet av våra beroenden. Därefter signerar jag image (`simon-app:v1`) med Cosign för att garantera att ingen har manipulerat den.
+* **Runtime (Gatekeeper):** Mitt sista försvarslager är OPA Gatekeeper i Kubernetes, som aktivt blockerar alla försök att deploya pods som inte följer våra säkerhetskrav.
 
 ## 4. Skärmdumpar
 
